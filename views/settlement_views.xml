@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_hdfc_settlement_batch_tree" model="ir.ui.view">
+    <field name="name">hdfc.settlement.batch.tree</field>
+    <field name="model">hdfc.settlement.batch</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="name"/>
+        <field name="date"/>
+        <field name="total_amount"/>
+        <field name="journal_entry_id"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="view_hdfc_settlement_batch_form" model="ir.ui.view">
+    <field name="name">hdfc.settlement.batch.form</field>
+    <field name="model">hdfc.settlement.batch</field>
+    <field name="arch" type="xml">
+      <form string="HDFC Settlement Batch">
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="date"/>
+            <field name="total_amount" readonly="1"/>
+            <field name="journal_entry_id" readonly="1"/>
+          </group>
+          <notebook>
+            <page string="Lines">
+              <field name="line_ids">
+                <tree editable="bottom">
+                  <field name="transaction_datetime"/>
+                  <field name="merchant_txn_id"/>
+                  <field name="transaction_amount"/>
+                  <field name="transaction_utr"/>
+                  <field name="state"/>
+                </tree>
+              </field>
+            </page>
+          </notebook>
+          <footer>
+            <button name="match_lines_by_utr" type="object" string="Auto Match by UTR" class="btn-primary"/>
+            <button name="post_settlement_journal" type="object" string="Create Settlement Journal" class="oe_highlight"/>
+          </footer>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_hdfc_settlement_batch" model="ir.actions.act_window">
+    <field name="name">HDFC Settlement Batches</field>
+    <field name="res_model">hdfc.settlement.batch</field>
+    <field name="view_mode">tree,form</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+        Import settlement file to create batches.
+      </p>
+    </field>
+  </record>
+
+  <menuitem id="menu_hdfc_settlement_root" name="HDFC Settlement" sequence="50"/>
+  <menuitem id="menu_hdfc_settlement_batches" name="Batches" parent="menu_hdfc_settlement_root" action="action_hdfc_settlement_batch"/>
+</odoo>

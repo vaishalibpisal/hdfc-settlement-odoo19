@@ -1,0 +1,151 @@
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_hdfc_settlement_batch_tree" model="ir.ui.view">
+        <field name="name">hdfc.settlement.batch.tree</field>
+        <field name="model">hdfc.settlement.batch</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="settlement_date"/>
+                <field name="total_file_amount"/>
+                <field name="total_matched_amount"/>
+                <field name="total_unmatched_amount"/>
+                <field name="clearing_balance"/>
+                <field name="match_percent"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_hdfc_settlement_batch_form" model="ir.ui.view">
+        <field name="name">hdfc.settlement.batch.form</field>
+        <field name="model">hdfc.settlement.batch</field>
+        <field name="arch" type="xml">
+            <form string="HDFC Settlement Batch">
+                <header>
+
+                    <!-- Existing buttons -->
+                    <button name="action_open_import_wizard"
+                            string="Import File"
+                            type="object"
+                            primary="True"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_find_invoices"
+                            string="Find Invoices"
+                            type="object"
+                            invisible="state not in ('imported','matched')"/>
+
+                    <button name="action_rescan_unmatched"
+                            string="Rescan Unmatched"
+                            type="object"/>
+
+                    <button name="action_recompute_stats"
+                            string="Recompute Stats"
+                            type="object"/>
+
+                    <!-- Accounting flow buttons -->
+                    <button name="action_process_matched_lines"
+                            string="Process Matched"
+                            type="object"
+                            class="btn-primary"/>
+
+                    <button name="action_create_batch_bank_entry"
+                            string="Create Batch Entry"
+                            type="object"/>
+
+                    <button name="action_reconcile_clearing"
+                            string="Reconcile Clearing"
+                            type="object"/>
+
+                    <!-- NEW: PG Clearing Lines report -->
+                    <button name="action_view_clearing_lines"
+                            string="PG Clearing Lines"
+                            type="object"/>
+
+                    <field name="state" widget="statusbar"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="settlement_date"/>
+                            <field name="file_name"/>
+                            <field name="file_attachment_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+
+                        <!-- Accounting config group -->
+                        <group string="Accounting Configuration">
+                            <field name="settlement_journal_id"/>
+                            <field name="bank_journal_id"/>
+                            <field name="clearing_account_id"/>
+                        </group>
+                    </group>
+
+                    <group string="Summary" colspan="4">
+                        <group>
+                            <field name="total_file_amount" readonly="1"/>
+                            <field name="total_matched_amount" readonly="1"/>
+                            <field name="total_unmatched_amount" readonly="1"/>
+                            <field name="clearing_balance" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="count_lines" readonly="1"/>
+                            <field name="count_matched" readonly="1"/>
+                            <field name="count_unmatched" readonly="1"/>
+                            <field name="count_mismatch" readonly="1"/>
+                            <field name="match_percent" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="All Lines">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="utr_number"/>
+                                    <field name="order_id_raw"/>
+                                    <field name="amount"/>
+                                    <field name="status"/>
+                                    <field name="linked_invoice_id"/>
+                                    <field name="customer_name"/>
+                                    <field name="invoice_state"/>
+                                    <field name="is_problem"/>
+                                    <field name="notes"/>
+                                    <!-- accounting link info -->
+                                    <field name="settlement_move_id" invisible="1"/>
+                                    <field name="invoice_paid"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Problem Lines">
+                            <field name="line_ids" domain="[('is_problem','=',True)]">
+                                <list editable="bottom">
+                                    <field name="utr_number"/>
+                                    <field name="order_id_raw"/>
+                                    <field name="amount"/>
+                                    <field name="status"/>
+                                    <field name="linked_invoice_id"/>
+                                    <field name="customer_name"/>
+                                    <field name="notes"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_hdfc_settlement_batches" model="ir.actions.act_window">
+        <field name="name">Settlement Batches</field>
+        <field name="res_model">hdfc.settlement.batch</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

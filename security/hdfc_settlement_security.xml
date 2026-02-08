@@ -1,0 +1,5 @@
+<odoo>
+    <record id="group_hdfc_settlement_manager" model="res.groups">
+        <field name="name">HDFC Settlement Manager</field>
+    </record>
+</odoo>

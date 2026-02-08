@@ -1,0 +1,16 @@
+<odoo>
+    <menuitem id="menu_hdfc_root"
+              name="HDFC Settlement"
+              parent="account.menu_finance"
+              sequence="90"/>
+
+    <menuitem id="menu_hdfc_batches"
+              name="Batches"
+              parent="menu_hdfc_root"
+              action="action_hdfc_settlement_batches"/>
+
+    <menuitem id="menu_hdfc_lines"
+              name="Lines"
+              parent="menu_hdfc_root"
+              action="action_hdfc_settlement_lines"/>
+</odoo>

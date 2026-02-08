@@ -1,0 +1,68 @@
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_hdfc_settlement_line_tree" model="ir.ui.view">
+        <field name="name">hdfc.settlement.line.tree</field>
+        <field name="model">hdfc.settlement.line</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="batch_id"/>
+                <field name="utr_number"/>
+                <field name="order_id_raw"/>
+                <field name="amount"/>
+                <field name="status"/>
+                <field name="linked_invoice_id"/>
+                <field name="customer_name"/>
+                <field name="invoice_state"/>
+                <field name="is_problem"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_hdfc_settlement_line_form" model="ir.ui.view">
+        <field name="name">hdfc.settlement.line.form</field>
+        <field name="model">hdfc.settlement.line</field>
+        <field name="arch" type="xml">
+            <form string="Settlement Line">
+                <sheet>
+                    <group>
+                        <field name="batch_id"/>
+                        <field name="utr_number"/>
+                        <field name="order_id_raw"/>
+                        <field name="amount"/>
+                        <field name="linked_invoice_id"/>
+                        <field name="customer_name"/>
+                        <field name="invoice_state"/>
+                        <field name="status"/>
+                        <field name="is_problem"/>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View (Odoo 19 format) -->
+    <record id="view_hdfc_settlement_line_search" model="ir.ui.view">
+        <field name="name">hdfc.settlement.line.search</field>
+        <field name="model">hdfc.settlement.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="utr_number" string="UTR"/>
+                <field name="order_id_raw" string="Order ID"/>
+                <field name="status"/>
+                <field name="is_problem"/>
+                <field name="linked_invoice_id"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_hdfc_settlement_lines" model="ir.actions.act_window">
+        <field name="name">Settlement Lines</field>
+        <field name="res_model">hdfc.settlement.line</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

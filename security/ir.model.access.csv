@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hdfc_settlement_batch_all,access_hdfc_settlement_batch_all,model_hdfc_settlement_batch,,1,1,1,1
+access_hdfc_settlement_line_all,access_hdfc_settlement_line_all,model_hdfc_settlement_line,,1,1,1,1
+access_hdfc_import_full,access_hdfc_import_full,model_hdfc_settlement_import_wizard,,1,1,1,1
+

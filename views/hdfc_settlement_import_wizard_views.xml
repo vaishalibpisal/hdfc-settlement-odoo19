@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_hdfc_settlement_import_wizard_form" model="ir.ui.view">
+    <field name="name">hdfc.settlement.import.wizard.form</field>
+    <field name="model">hdfc.settlement.import.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Import HDFC Settlement">
+        <sheet>
+          <group>
+            <field name="batch_name" />
+            <field name="filename" readonly="1"/>
+          </group>
+          <group>
+            <field name="data_file" filename="filename" widget="binary"/>
+          </group>
+          <group string="Column Mapping" colspan="2">
+            <group>
+              <field name="map_order_id" placeholder="Order ID (e.g. Order ID)"/>
+              <field name="map_transaction_amount" placeholder="Transaction Amount (e.g. Transaction Amount)"/>
+              <field name="map_net_amount" placeholder="Net Amount (e.g. Net Amount)"/>
+            </group>
+            <group>
+              <field name="map_msf_amount" placeholder="MSF Amount"/>
+              <field name="map_transaction_date" placeholder="Transaction Date"/>
+              <field name="map_transaction_time" placeholder="Transaction Time"/>
+              <field name="map_cr_dr" placeholder="CR / DR"/>
+            </group>
+          </group>
+        </sheet>
+        <footer>
+          <button string="Import" type="object" name="action_import_file" class="btn-primary"/>
+          <button string="Cancel" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>
