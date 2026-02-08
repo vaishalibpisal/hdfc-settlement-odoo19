@@ -9,6 +9,7 @@
     "data": [
     "security/hdfc_settlement_security.xml",
     "security/ir.model.access.csv",
+    "views/hdfc_settlement_profile_views.xml",
     "views/hdfc_settlement_import_wizard_views.xml",
     "views/hdfc_settlement_batch_views.xml",
     "views/hdfc_settlement_line_views.xml",
